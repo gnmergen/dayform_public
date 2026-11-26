@@ -45,6 +45,16 @@ A **skipped** day counts as not scheduled: it is never a miss.
 - Alarms are set again after a reboot, an app update or a time-zone change.
 - **Weekly summary (optional):** Sunday evening, a short note on the week.
 
+## Check-ins (how you've felt)
+- **Windows:** morning 6:00 to 11:59 am, afternoon 12:00 to 4:59 pm, evening 5:00 to 9:59 pm (start inclusive, end exclusive). Outside them nothing is asked.
+- **One answer per window per day.** The person picks one of five states (Foggy, Low, Steady, Upbeat, Restless) and may add an optional note (up to 500 characters). Answering a window again replaces the earlier answer.
+- **Pop-up on app open:** when the app comes to the foreground on the home screen inside a window that is switched on and not yet answered, a small sheet asks once. Nothing is preselected. "Not now" (or swiping the sheet away) is remembered for that window, so reopening the app does not ask again. It never appears over an edit screen.
+- **Missing one is fine.** A window that passes unanswered is never asked about again; Today shows it as "Skipped" in muted text and the next window simply opens. There are no streaks, scores or reminders about gaps.
+- **Today card** (first thing under the date): one well per window with its name beneath (Morning, Afternoon, Evening): the chosen feeling's glyph, a dashed plus while the window is open, a dash before it opens. Tap a window that has started to answer or change it, including one that was missed; a window that has not opened does nothing. A text-free right arrow at the end opens the week. Reminder settings are not linked from this card.
+- **Reminders (optional, off by default):** a quiet notification at a time the person picks inside each window (defaults 8:30 am, 1:00 pm, 8:00 pm), each window with its own switch. It is skipped if that window is already answered, fades after three hours, and is re-armed daily and after a reboot, update or time change. A time chosen outside its window snaps to the nearest edge of it.
+- **"How you've felt" screen:** a one-line summary, then a week grid with a feeling glyph per answered window (dash when not answered). Tap a day to read its check-ins and notes. Also the mix of feelings, the last four weeks, and a "quiet pattern" sentence per window that appears only after at least three answers in that window. Two buttons sit at the bottom: "Add a check-in" (opens the check-in page for the current window) and "Reminder times" (opens the check-in settings). The week follows the week-start setting. The Progress tab links to it, and so does the arrow on the Today card.
+- **Privacy:** check-ins are stored only on the phone and are not yet in backups.
+
 ## Prioritize ("What first?")
 Ranks open tasks and today's unfinished habits. Deterministic: no AI involved.
 

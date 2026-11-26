@@ -1,6 +1,6 @@
 # Dayform: Data Model
 
-All data is stored on the phone in one Room (SQLite) database, currently **schema version 7**. Settings live separately in DataStore.
+All data is stored on the phone in one Room (SQLite) database, currently **schema version 8**. Settings live separately in DataStore.
 
 Conventions:
 - **Days** are stored as `epochDay` (days since 1970-01-01, local calendar), so "a day" never depends on time zone or time of day.
@@ -21,6 +21,7 @@ erDiagram
     habit_items ||--o{ habit_item_completions : "ticked on"
     tasks ||--o{ checklist_items : "checklist"
     habits |o..o{ tasks : "optional link (no FK)"
+    mood_check_ins
 ```
 
 ## Tables
@@ -77,6 +78,11 @@ A habit's optional daily checklist: `habit_items(id, habitId, text, position)` i
 ### checklist_items
 `(id, taskId, text, isDone, position)`: a task's ordered checklist.
 
+### mood_check_ins
+`(id, epochDay, slot, mood, note, createdAtMillis)`: one check-in (how the person felt). `slot` is `MORNING`, `AFTERNOON` or `EVENING`; `mood` is `FOGGY`, `LOW`, `STEADY`, `UPBEAT` or `RESTLESS` (stored as names, so reordering the enum never changes old rows). A unique index on `(epochDay, slot)` keeps one answer per window per day: saving again replaces it. `note` is optional, trimmed, at most 500 characters. No foreign keys. Rows with an unknown `slot` or `mood` (from a future version) are skipped when read.
+
+Check-in *settings* (pop-up on/off, reminders on/off, each window's switch and time, and the last "Not now") are in DataStore, not in the database.
+
 ## Schema history
 
 Every change ships with an explicit migration and is covered by a migration test.
@@ -90,7 +96,10 @@ Every change ships with an explicit migration and is covered by a migration test
 | 5 | Skipped days, numeric goals, day notes, habit order, task–habit links, repeating tasks |
 | 6 | Categories on habits and tasks (meaning-aware ranking) |
 | 7 | Due time and reminders on tasks |
+| 8 | Mood check-ins (`mood_check_ins`) |
 
 ## Backup format
+
+**Not yet included:** check-ins and their settings are not part of export/restore (follow-up). Restoring a backup leaves existing check-ins untouched.
 
 Export writes the whole database as one JSON file (tables as arrays of rows, plus settings and a format version). Restore validates the file (version, duplicate ids, rows pointing at missing parents) before replacing anything. New columns are added as optional fields, so older backups still restore.

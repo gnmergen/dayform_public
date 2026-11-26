@@ -95,6 +95,10 @@ flowchart LR
 - Backups are files the person exports and keeps; nothing is uploaded.
 - Deleted items stay in a Deleted folder for 30 days, then are removed for good.
 
+## Check-ins (how you've felt)
+
+Data: `MoodCheckInEntity` / `MoodDao` / `MoodRepository` (`OfflineMoodRepository`); settings in DataStore through `AppSettings.checkIns`. Rules are pure functions in `core/domain/MoodCheckIns.kt` (`CheckInPrompts`, `MoodInsights`, `CheckInPlanner`) so they are unit tested without Android. Reminders follow the weekly-summary pattern: `CheckInScheduler` (one inexact alarm per window), `CheckInReceiver`, a separate low-importance notification channel, and `ReminderCoordinator` keeping alarms in step with settings. The pop-up is `CheckInPromptViewModel` + `CheckInSheet`, hosted in `DayformApp` and evaluated on `ON_START` while on the home screen. Screens: `feature/checkin` (sheet, page, settings, Today card) and `feature/mood` (board, Progress card).
+
 ## Testing
 
 - **Unit tests (JVM):** domain rules, ranking, category suggestions, reminder timing, AI prompts, schemas and parsers (with a scripted fake engine, so no model is needed).
