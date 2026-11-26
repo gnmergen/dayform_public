@@ -61,12 +61,14 @@ Ranks open tasks and today's unfinished habits. Deterministic: no AI involved.
 
 ## Task breakdown (on-device AI)
 1. The person describes the task (or picks one) and answers fixed questions: time available now, progress, what is in the way.
-2. The model sizes the task and may ask one follow-up question (answer by tapping an option, typing, or skipping).
-3. **Quick** tasks get 1–3 actions, **medium** 3–5, **large** tasks get 2–5 stages first, then actions for the next stage.
-4. **First action:** the smallest meaningful action that moves the task forward or removes the obstacle named; about 2 minutes when that is natural, never invented just to be small; not a default "open the app/file" step; it leaves something visible (a decision written down, a sentence, a message sent).
-5. The person's situation steers the plan: not knowing where to start → a meaningful entry point; overwhelmed → a smaller first scope, same goal; already started → continue, do not restart.
-6. Everything is editable. Edited steps survive a rewrite; removed steps do not come back.
-7. **Stuck?** on the next open step of a saved task replaces just that step with 1–3 new actions, shown before anything changes.
+2. The model sizes the task and may ask one follow-up question with real answer options (answer by tapping an option, typing, or skipping). Questions with placeholder options ("Option A") are dropped.
+3. **Quick** tasks with nothing in the way are kept whole: one action, the task itself (the size can be changed to ask for a breakdown). With a blocker, quick tasks get 1–2 actions; **medium** 3–5, **large** tasks get 2–5 stages first, then up to 7 actions for the next coherent chunk (never an exhaustive project plan). These are limits, not quotas.
+4. **First action:** chosen from the actual task, its stage and the person's progress: the smallest action that produces meaningful progress or removes an immediate obstacle (not the smallest possible action). About 2 minutes when that is natural, never a trivial or unrelated action to fit the time. Preparation is not progress: no default "open the app/file" step unless it is a genuine prerequisite. A thinking or deciding action leaves something visible.
+5. **Order:** logical dependencies first; among the actions that can come next, the one needing the least effort or building the most momentum. Work with a natural order (reading, writing) starts with the next part in that order. Listing options is followed by choosing one, and a stage's actions together achieve that stage.
+6. **No assumptions:** no specific people, tools or information the person has not mentioned; reasonable, tool-neutral actions instead.
+7. The person's situation steers the plan: not knowing where to start → a meaningful entry point; overwhelmed → a smaller first scope, same goal; already started → continue, do not restart.
+8. Everything is editable. Edited steps survive a rewrite; removed steps do not come back.
+9. **Stuck?** on the next open step of a saved task replaces just that step with 1–3 new actions, shown before anything changes.
 
 ## Deleted items
 Deleting moves a habit or task to Deleted (with an undo right away). It can be restored for 30 days, then it is removed for good.
