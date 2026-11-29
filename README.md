@@ -21,6 +21,7 @@ This repository documents how Dayform is designed. The source code is private.
 | [Data model](docs/data-model.md) | Database tables, relationships, schema history, backup format |
 | [Behavior spec](docs/behavior-spec.md) | Schedules, "showed up", tasks, reminders, Prioritize scoring, task breakdown rules |
 | [Design spec](docs/design-spec.md) | The "Quiet luxury" look and feel: color, type, shapes, components, screens, copy tone |
+| [Growth plant](docs/growth-plant.md) | The living plant on Progress: philosophy (a journey, not achievements), how it grows, the first flower, look and interaction |
 
 ## Built with
 
