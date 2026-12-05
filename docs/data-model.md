@@ -1,6 +1,6 @@
 # Dayform: Data Model
 
-All data is stored on the phone in one Room (SQLite) database, currently **schema version 8**. Settings live separately in DataStore.
+All data is stored on the phone in one Room (SQLite) database, currently **schema version 9**. Settings and a few facts about the app's own use live separately in DataStore.
 
 Conventions:
 - **Days** are stored as `epochDay` (days since 1970-01-01, local calendar), so "a day" never depends on time zone or time of day.
@@ -76,12 +76,17 @@ A habit's optional daily checklist: `habit_items(id, habitId, text, position)` i
 | importance / importanceByUser | TEXT? / INTEGER (bool) | Category, as for habits |
 
 ### checklist_items
-`(id, taskId, text, isDone, position)`: a task's ordered checklist.
+`(id, taskId, text, isDone, position, isHeading)`: a task's ordered checklist. `isHeading` (v9) marks a stage name saved by Simplify above that stage's steps: a heading is never done and is left out of every count, tick and "complete the task when the last step is ticked" rule.
 
 ### mood_check_ins
 `(id, epochDay, slot, mood, note, createdAtMillis)`: one check-in (how the person felt). `slot` is `MORNING`, `AFTERNOON` or `EVENING`; `mood` is `FOGGY`, `LOW`, `STEADY`, `UPBEAT` or `RESTLESS` (stored as names, so reordering the enum never changes old rows). A unique index on `(epochDay, slot)` keeps one answer per window per day: saving again replaces it. `note` is optional, trimmed, at most 500 characters. No foreign keys. Rows with an unknown `slot` or `mood` (from a future version) are skipped when read.
 
 Check-in *settings* (pop-up on/off, reminders on/off, each window's switch and time, and the last "Not now") are in DataStore, not in the database.
+
+## DataStore
+
+- **Settings** the person chooses: theme, week start, weekly summary, Help on Tasks, quick draft, and the check-in settings above. They are part of the backup.
+- **The app's own use**, kept on the phone only and never backed up: the last day the app was opened and the last day the Welcome back sheet was shown, whether the first run is over, whether the check-in pop-up was offered, an unfinished Simplify plan, and the growth plant's first flower and one-time hint.
 
 ## Schema history
 
@@ -97,9 +102,10 @@ Every change ships with an explicit migration and is covered by a migration test
 | 6 | Categories on habits and tasks (meaning-aware ranking) |
 | 7 | Due time and reminders on tasks |
 | 8 | Mood check-ins (`mood_check_ins`) |
+| 9 | Stage headings in task checklists (`checklist_items.isHeading`) |
 
 ## Backup format
 
-**Not yet included:** check-ins and their settings are not part of export/restore (follow-up). Restoring a backup leaves existing check-ins untouched.
+Export writes everything the person made and chose as one JSON file (format version 3): habits with their completions, skips, counts, notes and daily checklists; tasks with their checklists (including stage headings); deleted items with their deletion time; check-ins; and the settings (theme, week start, weekly summary, Help on Tasks, quick draft, check-in pop-up, reminders and window times). Nothing about the app's own use is included.
 
-Export writes the whole database as one JSON file (tables as arrays of rows, plus settings and a format version). Restore validates the file (version, duplicate ids, rows pointing at missing parents) before replacing anything. New columns are added as optional fields, so older backups still restore.
+Restore validates the file first (format version, known names, duplicate ids or days, rows pointing at missing parents) and only then replaces the database in one transaction, followed by the settings. New fields are optional with defaults, so older files still restore. A version 1 file has no check-ins, so restoring it keeps the phone's own check-ins. A file from a newer version of Dayform is refused rather than half-read.
