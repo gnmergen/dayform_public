@@ -1,6 +1,6 @@
 # Dayform: Data Model
 
-All data is stored on the phone in one Room (SQLite) database, currently **schema version 9**. Settings and a few facts about the app's own use live separately in DataStore.
+All data is stored on the phone in one Room (SQLite) database, currently **schema version 10**. Settings and a few facts about the app's own use live separately in DataStore.
 
 Conventions:
 - **Days** are stored as `epochDay` (days since 1970-01-01, local calendar), so "a day" never depends on time zone or time of day.
@@ -73,6 +73,7 @@ A habit's optional daily checklist: `habit_items(id, habitId, text, position)` i
 | deletedAtMillis | INTEGER? | Soft delete |
 | habitId | INTEGER? | Optional link to a habit (no foreign key: a missing habit just means "no link") |
 | repeatUnit / repeatEvery | TEXT? / INTEGER | `DAY`, `WEEK` or `MONTH` every N; null = does not repeat |
+| repeatAnchorDay | INTEGER? | The day of the month (1–31) a monthly repeat belongs to; it lands on the last day of shorter months and returns afterwards |
 | importance / importanceByUser | TEXT? / INTEGER (bool) | Category, as for habits |
 
 ### checklist_items
@@ -103,9 +104,10 @@ Every change ships with an explicit migration and is covered by a migration test
 | 7 | Due time and reminders on tasks |
 | 8 | Mood check-ins (`mood_check_ins`) |
 | 9 | Stage headings in task checklists (`checklist_items.isHeading`) |
+| 10 | The day a monthly repeat belongs to (`tasks.repeatAnchorDay`, filled from the due date for existing monthly tasks) |
 
 ## Backup format
 
-Export writes everything the person made and chose as one JSON file (format version 3): habits with their completions, skips, counts, notes and daily checklists; tasks with their checklists (including stage headings); deleted items with their deletion time; check-ins; and the settings (theme, week start, weekly summary, Help on Tasks, quick draft, check-in pop-up, reminders and window times). Nothing about the app's own use is included.
+Export writes everything the person made and chose as one JSON file (format version 3): habits with their completions, skips, counts, notes and daily checklists; tasks with their checklists (including stage headings) and repeat rules (including a monthly repeat's day); deleted items with their deletion time; check-ins; and the settings (theme, week start, weekly summary, Help on Tasks, quick draft, check-in pop-up, reminders and window times). Nothing about the app's own use is included.
 
 Restore validates the file first (format version, known names, duplicate ids or days, rows pointing at missing parents) and only then replaces the database in one transaction, followed by the settings. New fields are optional with defaults, so older files still restore. A version 1 file has no check-ins, so restoring it keeps the phone's own check-ins. A file from a newer version of Dayform is refused rather than half-read.

@@ -10,7 +10,7 @@ Dayform is a single-module Android app (Kotlin, Jetpack Compose) for habits and 
 | Language / UI | Kotlin 2.0, Jetpack Compose (Material 3, re-themed) |
 | Pattern | MVVM with unidirectional data flow: Compose screen → ViewModel (StateFlow of UI state) → repository → Room |
 | Dependency injection | Hilt |
-| Persistence | Room (SQLite), schema version 9; DataStore for settings and the app's own use |
+| Persistence | Room (SQLite), schema version 10; DataStore for settings and the app's own use |
 | Navigation | Navigation Compose with type-safe (serializable) routes; the four main tabs share one pager |
 | Background work | AlarmManager + broadcast receivers for reminders; app-scoped coroutines for day-start work; no background service |
 | On-device AI | LiteRT-LM running Gemma 4 E2B on the CPU; model downloaded once on request |
